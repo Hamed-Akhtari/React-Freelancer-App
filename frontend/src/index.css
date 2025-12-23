@@ -1,0 +1,198 @@
+/* src/index.css */
+@import url("/public/fonts.css");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark-mode, .dark-mode *));
+
+/* tailwindcss */
+@theme {
+  --background-app-rgb: rgb(255, 255, 255);
+  --color-primary-50: rgb(228, 233, 255);
+  --color-primary-100: rgb(219, 226, 255);
+  --color-primary-200: rgb(201, 211, 255);
+  --color-primary-300: rgb(183, 197, 255);
+  --color-primary-400: rgb(164, 182, 255);
+  --color-primary-500: rgb(146, 167, 255);
+  --color-primary-600: rgb(128, 153, 255);
+  --color-primary-700: rgb(110, 138, 255);
+  --color-primary-800: rgb(92, 124, 255);
+  --color-primary-900: rgb(74, 109, 255);
+
+  --color-secondary-0: rgb(255, 255, 255);
+  --color-secondary-50: rgb(249, 250, 251);
+  --color-secondary-100: rgb(243, 244, 246);
+  --color-secondary-200: rgb(229, 231, 235);
+  --color-secondary-300: rgb(209, 213, 219);
+  --color-secondary-400: rgb(156, 163, 175);
+  --color-secondary-500: rgb(107, 114, 128);
+  --color-secondary-600: rgb(75, 85, 99);
+  --color-secondary-700: rgb(55, 65, 81);
+  --color-secondary-800: rgb(31, 41, 55);
+  --color-secondary-900: rgb(17, 24, 39);
+
+  --color-success: rgb(0, 192, 115);
+  --color-warning: rgb(255, 153, 0);
+  --color-error: rgb(255, 71, 87);
+  --color-red-500: rgb(239, 68, 68);
+  --color-red-300: rgb(252, 165, 165);
+}
+
+@variant dark {
+  --background-app-rgb: rgb(17, 24, 39);
+
+  --color-secondary-900: rgb(255, 255, 255);
+  --color-secondary-800: rgb(249, 250, 251);
+  --color-secondary-700: rgb(243, 244, 246);
+  --color-secondary-600: rgb(229, 231, 235);
+  --color-secondary-500: rgb(209, 213, 219);
+  --color-secondary-400: rgb(156, 163, 175);
+  --color-secondary-300: rgb(107, 114, 128);
+  --color-secondary-200: rgb(75, 85, 99);
+  --color-secondary-100: rgb(55, 65, 81);
+  --color-secondary-50: rgb(33, 43, 58);
+  --color-secondary-0: rgb(31, 41, 55);
+}
+
+@layer base {
+  :root {
+    font-family: "Vazir";
+    background-color: var(--background-app-rgb);
+  }
+  * {
+    transition: all 0.3s ease-in-out;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: 1200px;
+  }
+
+  .textField__input {
+    @apply w-full py-3 px-4 rounded-xl bg-secondary-50  text-secondary-900 border border-gray-300  hover:border-primary-300 focus:border-primary-300 focus:bg-secondary-0 focus:shadow-md focus:shadow-primary-200  dark:focus:shadow-primary-700  outline-hidden duration-200 ease-in-out;
+  }
+  .btn {
+    @apply p-2 text-sm  cursor-pointer px-3 py-2 font-bold rounded-xl;
+  }
+
+  .btn--primary {
+    @apply md:px-4 md:py-3 bg-primary-900 text-white hover:bg-primary-700 shadow-md shadow-primary-300 dark:shadow-primary-700;
+  }
+
+  .btn--secondary {
+    @apply md:px-4 md:py-3 bg-secondary-600 text-secondary-100 hover:bg-secondary-500 shadow-md shadow-secondary-200;
+  }
+
+  .btn--secondaryOutline {
+    @apply md:px-4 md:py-3 text-secondary-500 border border-secondary-500 hover:bg-secondary-500 hover:text-white shadow-md shadow-secondary-100;
+  }
+
+  .btn--danger {
+    @apply md:px-4 md:py-3 dark:bg-red-200 text-red-500 border border-red-500 hover:bg-red-500 hover:text-white shadow-md shadow-red-100;
+  }
+
+  .badge {
+    @apply inline-block whitespace-nowrap rounded-xl px-2 py-0.5;
+  }
+  .badge--primary {
+    @apply bg-primary-900 text-white;
+  }
+  .badge--secondary {
+    @apply bg-secondary-200 text-secondary-600;
+  }
+  .badge--success {
+    @apply bg-success text-white;
+  }
+  .badge--danger {
+    @apply bg-red-500 text-white;
+  }
+
+  .hi__icon {
+    @apply w-5 h-5 text-primary-900 hover:text-primary-300 cursor-pointer;
+  }
+  select option {
+    @apply bg-secondary-0 text-secondary-900;
+  }
+
+  .sidebar__icon {
+    @apply w-4 h-4 mb-0.5;
+  }
+}
+
+@layer utilities {
+  .ltr {
+    direction: ltr;
+  }
+}
+
+.select-arrow {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg stroke='%23d1d5dc' fill='%23d1d5dc' stroke-width='0' viewBox='0 0 20 20' aria-hidden='true' height='1em' width='1em' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 0.5rem center;
+  background-size: 1rem;
+  padding-left: 2.5rem;
+}
+
+/* Table */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+table .title-row {
+  background-color: var(--color-secondary-100);
+}
+
+table td,
+table th {
+  border-bottom: 1px solid var(--color-secondary-200);
+  text-align: center;
+  word-spacing: nowrap;
+}
+
+table th {
+  padding: 0.6rem 1rem;
+  color: var(--color-secondary-600);
+  font-size: 0.9rem;
+}
+
+table td {
+  font-size: 0.85rem;
+  padding: 1rem;
+  color: var(--color-secondary-600);
+}
+
+/* Input Tags */
+.rti--container {
+  --rti-bg: var(--color-secondary-50) !important;
+  --rti-main: var(--color-primary-300) !important;
+  --rti-radius: 0.75rem !important;
+  --rti-tag: var(--color-secondary-400) !important;
+}
+
+.rti--container .rti--input {
+  background-color: var(--color-secondary-200);
+  padding: 0.3rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.rti--tag {
+  color: var(--color-secondary-0);
+  padding-right: 0.75rem !important;
+}
+
+/* در index.css */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+}
